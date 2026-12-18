@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@source "./*.php";
+@layer base {
+ body { @apply bg-stone-50 text-slate-800 font-sans m-0; }
+ header { @apply bg-slate-950 text-white p-8 mb-10; }
+ h1 { @apply text-3xl font-semibold tracking-tight mb-5; }
+ h2 { @apply text-2xl font-semibold mb-6; }
+ nav { @apply flex flex-wrap gap-5 text-sm text-slate-300; }
+ input,select,textarea { @apply border border-stone-300 rounded-xl p-3 bg-white text-slate-800 w-full mb-4; }
+ label { @apply block font-medium text-sm mb-2; }
+ table { @apply w-full text-sm border-collapse; }
+ th { @apply text-left bg-stone-100 p-4 text-slate-500; }
+ td { @apply border-b border-stone-200 p-4; }
+ input[type=submit],button { @apply cursor-pointer; }
+}
+@layer components {
+ .container { @apply max-w-6xl mx-auto bg-white border border-stone-200 rounded-2xl p-6 mb-8 overflow-x-auto; }
+ .btn,input[type=submit] { @apply inline-block bg-teal-800 text-white rounded-lg px-4 py-2 text-sm border-0; }
+ .btn-danger { @apply bg-red-800; }
+ .stat { @apply bg-white rounded-2xl border border-stone-200 p-6; }
+}

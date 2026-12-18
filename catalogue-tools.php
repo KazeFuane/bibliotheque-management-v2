@@ -1,0 +1,5 @@
+<form class="flex gap-3 mb-6" onsubmit="return false"><input id="search" aria-label="Rechercher" placeholder="Rechercher un titre, un auteur, un genre…"><button type="button" class="btn" onclick="exportBooks()">Exporter CSV</button></form><p id="results" class="text-sm text-slate-500 mb-4" aria-live="polite"></p>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('search').oninput=e=>{let n=0;document.querySelectorAll('table tr').forEach((r,i)=>{if(i){r.hidden=!r.textContent.toLocaleLowerCase().includes(e.target.value.toLocaleLowerCase());if(!r.hidden)n++;}});document.getElementById('results').textContent=n+' livres trouvés';};});
+function exportBooks(){const rows=[...document.querySelectorAll('table tr')].filter(r=>!r.hidden).map(r=>[...r.cells].slice(0,7).map(c=>'"'+c.textContent.trim().replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(','));const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='catalogue.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+</script>
